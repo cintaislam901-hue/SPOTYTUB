@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Music Recommendation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #0f172a, #000000, #064e3b);
+      color: white;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      color: #1DB954;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #d1d5db;
+      font-size: 18px;
+    }
+
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    select, button {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    select {
+      background-color: #1f2937;
+      color: white;
+      min-width: 200px;
+    }
+
+    button {
+      background-color: #1DB954;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #169c46;
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .music-card {
+      background-color: #111827;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+
+    .music-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .music-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .music-content {
+      padding: 20px;
+    }
+
+    .music-content h2 {
+      color: #1DB954;
+      margin-bottom: 10px;
+    }
+
+    .music-content p {
+      color: #d1d5db;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+    }
+
+    .tag {
+      background-color: #374151;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .genre {
+      background-color: #1DB954;
+    }
+
+    .about {
+      margin-top: 50px;
+      background-color: #111827;
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    .about h2 {
+      color: #1DB954;
+      margin-bottom: 15px;
+    }
+
+    .about p {
+      color: #d1d5db;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Spotify Music Recommendation</h1>
+      <p>Temukan rekomendasi lagu terbaik berdasarkan genre dan mood favoritmu</p>
+    </div>
+
+    <div class="filter-section">
+      <input type="text" id="searchInput" placeholder="Cari judul musik..." onkeyup="searchMusic()" style="padding:12px 18px; border-radius:10px; border:none; min-width:250px; font-size:16px; background-color:#1f2937; color:white;">
+      <select>
+        <option>Semua Genre</option>
+        <option>Pop</option>
+        <option>Rock</option>
+        <option>Hip Hop</option>
+        <option>Dance</option>
+        <option>Romantic</option>
+      </select>
+
+      <select>
+        <option>Semua Mood</option>
+        <option>Happy</option>
+        <option>Relax</option>
+        <option>Energetic</option>
+        <option>Motivation</option>
+        <option>Calm</option>
+      </select>
+
+      <button>Cari Rekomendasi</button>
+    </div>
+
+    <div class="music-grid">
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500" alt="Blinding Lights">
+        <div class="music-content">
+          <h2>Blinding Lights</h2>
+          <p>Artis: The Weeknd</p>
+          <div class="tags">
+            <span class="tag genre">Pop</span>
+            <span class="tag">Energetic</span>
+          </div>
+          <a href="https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=4NRXx6U8ABQ" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=500" alt="Stay">
+        <div class="music-content">
+          <h2>Stay</h2>
+          <p>Artis: Justin Bieber & The Kid LAROI</p>
+          <div class="tags">
+            <span class="tag genre">Pop</span>
+            <span class="tag">Relax</span>
+          </div>
+          <a href="https://open.spotify.com/track/5HCyWlXZPP0y6Gqq8TgA20" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=kTJczUoc26U" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=500" alt="Levitating">
+        <div class="music-content">
+          <h2>Levitating</h2>
+          <p>Artis: Dua Lipa</p>
+          <div class="tags">
+            <span class="tag genre">Dance</span>
+            <span class="tag">Happy</span>
+          </div>
+          <a href="https://open.spotify.com/track/39LLxExYz6ewLAcYrzQQyP" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=TUVcZfQe-Kw" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500" alt="Lose Yourself">
+        <div class="music-content">
+          <h2>Lose Yourself</h2>
+          <p>Artis: Eminem</p>
+          <div class="tags">
+            <span class="tag genre">Hip Hop</span>
+            <span class="tag">Motivation</span>
+          </div>
+          <a href="https://open.spotify.com/track/1jDJFeK9x3OZboIAHsY9k2" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=_Yhyp-_hX2s" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?w=500" alt="Perfect">
+        <div class="music-content">
+          <h2>Perfect</h2>
+          <p>Artis: Ed Sheeran</p>
+          <div class="tags">
+            <span class="tag genre">Romantic</span>
+            <span class="tag">Calm</span>
+          </div>
+          <a href="https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=500" alt="Believer">
+        <div class="music-content">
+          <h2>Believer</h2>
+          <p>Artis: Imagine Dragons</p>
+          <div class="tags">
+            <span class="tag genre">Rock</span>
+            <span class="tag">Powerful</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/0pqnGHJpmpxLKifKRmU6WP?si=3b3b5a8c691146ab" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7wtfhZwyrcc" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500" alt="Closer">
+        <div class="music-content">
+          <h2>Closer</h2>
+          <p>Artis: The Chainsmokers</p>
+          <div class="tags">
+            <span class="tag genre">EDM</span>
+            <span class="tag">Relax</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/7BKLCZ1jbUBVqRi2FVlTVw?si=6d1acb76a4404d2e" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=PT2_F-1esPk" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Shape of You">
+        <div class="music-content">
+          <h2>Shape of You</h2>
+          <p>Artis: Ed Sheeran</p>
+          <div class="tags">
+            <span class="tag genre">Pop</span>
+            <span class="tag">Happy</span>
+          </div>
+          <a href="https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=JGwWNGJdvx8" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1496293455970-f8581aae0e3b?w=500" alt="Senorita">
+        <div class="music-content">
+          <h2>Senorita</h2>
+          <p>Artis: Shawn Mendes & Camila Cabello</p>
+          <div class="tags">
+            <span class="tag genre">Latin Pop</span>
+            <span class="tag">Romantic</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/6v3KW9xbzN5yKLt9YKDYA2?si=4a2330dcb80c4764" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=Pkh8UtuejGw" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500" alt="Faded">
+        <div class="music-content">
+          <h2>Faded</h2>
+          <p>Artis: Alan Walker</p>
+          <div class="tags">
+            <span class="tag genre">Electronic</span>
+            <span class="tag">Sad</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/7gHs73wELdeycvS48JfIos?si=a19378c8bed94eb5" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=60ItHLz5WEA" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=500" alt="Happier">
+        <div class="music-content">
+          <h2>Happier</h2>
+          <p>Artis: Marshmello</p>
+          <div class="tags">
+            <span class="tag genre">Dance</span>
+            <span class="tag">Sad</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/7BqHUALzNBTanL6OvsqmC1?si=cb3929101c414ffd" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=m7Bc3pLyij0" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500" alt="Thunder">
+        <div class="music-content">
+          <h2>Thunder</h2>
+          <p>Artis: Imagine Dragons</p>
+          <div class="tags">
+            <span class="tag genre">Rock</span>
+            <span class="tag">Energetic</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/1zB4vmk8tFRmM9UULNzbLB?si=ed1b31a39b3148a8" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=fKopy74weus" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?w=500" alt="Memories">
+        <div class="music-content">
+          <h2>Memories</h2>
+          <p>Artis: Maroon 5</p>
+          <div class="tags">
+            <span class="tag genre">Pop</span>
+            <span class="tag">Calm</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/4cktbXiXOapiLBMprHFErI?si=b2a8410df4124a80" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=SlPhMPnQ58k" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500" alt="Bad Guy">
+        <div class="music-content">
+          <h2>Bad Guy</h2>
+          <p>Artis: Billie Eilish</p>
+          <div class="tags">
+            <span class="tag genre">Alternative</span>
+            <span class="tag">Cool</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/2Fxmhks0bxGSBdJ92vM42m?si=4dbe68d6e567417e" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=DyDfgMOUjCI" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?w=500" alt="Someone You Loved">
+        <div class="music-content">
+          <h2>Someone You Loved</h2>
+          <p>Artis: Lewis Capaldi</p>
+          <div class="tags">
+            <span class="tag genre">Ballad</span>
+            <span class="tag">Sad</span>
+          </div>
+          <a href="https://open.spotify.com/intl-id/track/7qEHsqek33rTcFNT9PFqLf?si=709b91176e054753" target="_blank">
+            <button>Putar di Spotify</button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=zABLecsR5UE" target="_blank" style="display:block; margin-top:10px;">
+            <button style="background-color:#ff0000; width:100%;">Lihat di YouTube</button>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about">
+      <h2>Tentang Website</h2>
+      <p>
+        Website ini dibuat untuk menampilkan rekomendasi lagu seperti Spotify berdasarkan genre dan mood pengguna. 
+        Desain dibuat modern, responsif, dan mudah digunakan baik di desktop maupun mobile.
+      </p>
+    </div>
+  </div>
+  <script>
+    function searchMusic() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let cards = document.querySelectorAll('.music-card');
+
+      cards.forEach(card => {
+        let title = card.querySelector('h2').textContent.toLowerCase();
+
+        if (title.includes(input)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
